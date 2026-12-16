@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f8f7">
+<title>VaniRx — Pill Picture Guide</title>
+<style>
+:root{--ink:#172b2a;--muted:#647572;--green:#167c68;--mint:#e8f5f0;--line:#e1eae6;--paper:#fff;--bg:#f5f8f7;--shadow:0 12px 35px #193c3010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:22px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}.brand small{display:block;font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:700}
+.lang{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:12px;color:var(--ink)}
+.hero{text-align:center;max-width:700px;margin:0 auto 28px}.eyebrow{display:inline-block;background:var(--mint);color:var(--green);padding:6px 12px;border-radius:30px;font-weight:700;font-size:12px;letter-spacing:.6px}.hero h1{font-size:clamp(32px,5vw,49px);line-height:1.08;letter-spacing:-1.8px;margin:17px 0 12px}.hero p{color:var(--muted);font-size:16px;margin:0}
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:20px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow)}.card h2{font-size:19px;margin:0 0 6px;letter-spacing:-.4px}.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.upload{border:1.7px dashed #a9c9bd;border-radius:18px;background:#f8fcfa;min-height:240px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden}.upload.drag{background:#eaf7f1;border-color:var(--green)}.upload-content{max-width:340px}.upload-icon{width:55px;height:55px;border-radius:17px;background:var(--mint);display:grid;place-items:center;font-size:27px;margin:0 auto 12px}.upload strong{display:block;font-size:16px}.upload p{color:var(--muted);font-size:13px;margin:5px 0 15px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700}.primary{background:var(--green);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.btn:hover{filter:brightness(.97)}#preview{display:none;max-width:100%;max-height:280px;border-radius:12px;object-fit:contain}#fileInput{display:none}
+.note{display:flex;gap:10px;padding:13px 14px;background:#fff8e9;border:1px solid #f3e6c6;border-radius:13px;color:#725a2a;font-size:12px;margin-top:15px}.note b{display:block;margin-bottom:2px}
+.result{margin-top:18px;padding:17px;border:1px solid var(--line);border-radius:15px;display:none}.result h3{margin:0 0 5px;font-size:15px}.result p{margin:0;color:var(--muted);font-size:13px}
+.side{display:grid;gap:20px}.feature{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0;padding-bottom:0}.ficon{width:39px;height:39px;flex:none;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:19px}.feature b{display:block;font-size:14px}.feature span{font-size:12px;color:var(--muted)}
+.question{display:flex;gap:8px;margin-top:12px}.question input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none}.question input:focus{border-color:var(--green)}.answer{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px}
+.cabinet-head{display:flex;justify-content:space-between;align-items:center}.count{background:var(--mint);color:var(--green);font-weight:800;padding:4px 9px;border-radius:20px;font-size:12px}.cabinet-empty{color:var(--muted);font-size:13px;padding:13px 0 2px}.med{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:11px 0;font-size:13px}.med button{border:0;background:none;color:#b34e4e;font-size:12px}
+footer{text-align:center;color:#82918d;font-size:12px;margin-top:28px}
+@media(max-width:760px){.shell{padding:16px}.grid{grid-template-columns:1fr}.hero{margin-bottom:22px}.card{padding:18px}header{margin-bottom:25px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><div class="logo">✚</div><div>VaniRx<small>VOICE &amp; VISION MEDICINE GUIDE</small></div></div>
+  <select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+</header>
+
+<section class="hero">
+  <span class="eyebrow" data-en="YOUR MEDICINE COMPANION" data-hi="आपका दवा साथी">YOUR MEDICINE COMPANION</span>
+  <h1 data-en="Understand your medicine,<br>with confidence." data-hi="अपनी दवा को समझें,<br>आत्मविश्वास के साथ।">Understand your medicine,<br>with confidence.</h1>
+  <p data-en="Take a picture of a medicine pack to get started. Simple guidance, made accessible." data-hi="शुरू करने के लिए दवा के पैक की तस्वीर लें। आसान और सुलभ जानकारी।">Take a picture of a medicine pack to get started. Simple guidance, made accessible.</p>
+</section>
+
+<main class="grid">
+<section class="card">
+  <h2 data-en="Scan your medicine" data-hi="अपनी दवा स्कैन करें">Scan your medicine</h2>
+  <p class="sub" data-en="Upload a clear photo of the medicine strip, bottle or box." data-hi="दवा की स्ट्रिप, बोतल या डिब्बे की साफ़ तस्वीर अपलोड करें।">Upload a clear photo of the medicine strip, bottle or box.</p>
+  <div class="upload" id="dropZone">
+    <div class="upload-content" id="uploadContent">
+      <div class="upload-icon">📷</div>
+      <strong data-en="Drop your medicine photo here" data-hi="दवा की तस्वीर यहाँ डालें">Drop your medicine photo here</strong>
+      <p data-en="JPG, PNG or WEBP · Keep the label readable" data-hi="JPG, PNG या WEBP · लेबल साफ़ दिखना चाहिए">JPG, PNG or WEBP · Keep the label readable</p>
+      <div class="actions">
+        <button class="btn primary" id="chooseBtn" data-en="Choose a photo" data-hi="तस्वीर चुनें">Choose a photo</button>
+        <button class="btn secondary" id="cameraBtn" data-en="Use camera" data-hi="कैमरा खोलें">Use camera</button>
+      </div>
+    </div>
+    <img id="preview" alt="Selected medicine preview">
+  </div>
+  <input id="fileInput" type="file" accept="image/*">
+  <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+  <div class="actions" style="justify-content:flex-start;margin-top:13px">
+    <button class="btn primary" id="analyzeBtn" disabled data-en="Continue" data-hi="आगे बढ़ें">Continue</button>
+    <button class="btn secondary" id="clearBtn" style="display:none" data-en="Remove photo" data-hi="तस्वीर हटाएँ">Remove photo</button>
+  </div>
+  <div class="result" id="result">
+    <h3 data-en="Photo ready" data-hi="तस्वीर तैयार है">Photo ready</h3>
+    <p data-en="This demo page can preview your photo, but it does not identify medicines. Connect a verified medicine-recognition service and pharmacist-reviewed database before using this feature for real medicine guidance." data-hi="यह डेमो तस्वीर दिखा सकता है, लेकिन दवा की पहचान नहीं करता। वास्तविक दवा संबंधी जानकारी के लिए सत्यापित सेवा और फार्मासिस्ट द्वारा जाँचा गया डेटाबेस जोड़ें।">This demo page can preview your photo, but it does not identify medicines. Connect a verified medicine-recognition service and pharmacist-reviewed database before using this feature for real medicine guidance.</p>
+  </div>
+  <div class="note"><span>⚠️</span><div><b data-en="Important safety note" data-hi="ज़रूरी सुरक्षा सूचना">Important safety note</b><span data-en="Never start, stop or change a medicine based only on a photo or this demo. Confirm details with a pharmacist or doctor." data-hi="केवल तस्वीर या इस डेमो के आधार पर दवा शुरू, बंद या बदलें नहीं। डॉक्टर या फार्मासिस्ट से पुष्टि करें।">Never start, stop or change a medicine based only on a photo or this demo. Confirm details with a pharmacist or doctor.</span></div></div>
+</section>
+
+<aside class="side">
+  <section class="card">
+    <h2 data-en="Your assistant" data-hi="आपका सहायक">Your assistant</h2>
+    <p class="sub" data-en="Helpful tools for medicine information." data-hi="दवा की जानकारी के लिए उपयोगी सुविधाएँ।">Helpful tools for medicine information.</p>
+    <div class="feature"><div class="ficon">🔎</div><div><b data-en="Picture guide" data-hi="तस्वीर गाइड">Picture guide</b><span data-en="Preview a medicine photo." data-hi="दवा की तस्वीर देखें।">Preview a medicine photo.</span></div></div>
+    <div class="feature"><div class="ficon">🔊</div><div><b data-en="Voice guidance" data-hi="आवाज़ में जानकारी">Voice guidance</b><span data-en="Read your question aloud." data-hi="अपने सवाल को आवाज़ में सुनें।">Read your question aloud.</span></div></div>
+    <div class="feature"><div class="ficon">🗂️</div><div><b data-en="Medicine cabinet" data-hi="दवा कैबिनेट">Medicine cabinet</b><span data-en="Keep a simple list on this device." data-hi="इस डिवाइस पर एक साधारण सूची रखें।">Keep a simple list on this device.</span></div></div>
+    <div class="question"><input id="question" placeholder="Ask a general medicine question…" data-placeholder-en="Ask a general medicine question…" data-placeholder-hi="दवा के बारे में सामान्य सवाल पूछें…"><button class="btn secondary" id="speakBtn" title="Read aloud">🔊</button></div>
+    <div class="answer" id="voiceStatus" aria-live="polite"></div>
+  </section>
+  <section class="card">
+    <div class="cabinet-head"><h2 data-en="Medicine cabinet" data-hi="दवा कैबिनेट">Medicine cabinet</h2><span class="count" id="count">0</span></div>
+    <p class="sub" data-en="A personal list saved in your browser." data-hi="आपके ब्राउज़र में सेव की गई निजी सूची।">A personal list saved in your browser.</p>
+    <div class="question"><input id="medicineName" placeholder="Add medicine name…" data-placeholder-en="Add medicine name…" data-placeholder-hi="दवा का नाम जोड़ें…"><button class="btn primary" id="addBtn">+</button></div>
+    <div id="medicineList" class="cabinet-empty">No medicines added yet.</div>
+  </section>
+</aside>
+</main>
+<footer>VaniRx demo · Informational support only · Not a substitute for professional medical advice</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let selectedFile=null;
+function setFile(file){
+ if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Please choose an image file.');return;}
+ selectedFile=file;
+ const reader=new FileReader();
+ reader.onload=e=>{$('preview').src=e.target.result;$('preview').style.display='block';$('uploadContent').style.display='none';$('analyzeBtn').disabled=false;$('clearBtn').style.display='inline-block';$('result').style.display='none';};
+ reader.readAsDataURL(file);
+}
+$('chooseBtn').onclick=()=>$('fileInput').click();
+$('cameraBtn').onclick=()=>$('cameraInput').click();
+$('fileInput').onchange=e=>setFile(e.target.files[0]);
+$('cameraInput').onchange=e=>setFile(e.target.files[0]);
+$('clearBtn').onclick=()=>{selectedFile=null;$('preview').removeAttribute('src');$('preview').style.display='none';$('uploadContent').style.display='block';$('analyzeBtn').disabled=true;$('clearBtn').style.display='none';$('result').style.display='none';$('fileInput').value='';$('cameraInput').value='';};
+$('analyzeBtn').onclick=()=>{$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth',block:'nearest'});};
+const dz=$('dropZone');
+['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag');}));
+dz.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+$('speakBtn').onclick=()=>{
+ const q=$('question').value.trim();if(!q){$('voiceStatus').textContent='Type a question first.';return;}
+ if(!('speechSynthesis' in window)){$('voiceStatus').textContent='Speech playback is not supported in this browser.';return;}
+ speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(q));$('voiceStatus').textContent='Reading your question aloud.';
+};
+function getMeds(){try{return JSON.parse(localStorage.getItem('vanirx_meds')||'[]')}catch{return []}}
+function saveMeds(m){localStorage.setItem('vanirx_meds',JSON.stringify(m));renderMeds()}
+function renderMeds(){
+ const meds=getMeds();$('count').textContent=meds.length;
+ const box=$('medicineList');box.innerHTML='';
+ if(!meds.length){box.className='cabinet-empty';box.textContent='No medicines added yet.';return;}
+ box.className='';
+ meds.forEach((name,i)=>{const row=document.createElement('div');row.className='med';const label=document.createElement('span');label.textContent=name;const del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{const m=getMeds();m.splice(i,1);saveMeds(m)};row.append(label,del);box.append(row);});
+}
+$('addBtn').onclick=()=>{const n=$('medicineName').value.trim();if(!n)return;const m=getMeds();m.push(n);saveMeds(m);$('medicineName').value='';};
+$('medicineName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});
+const translations={en:{empty:'No medicines added yet.'},hi:{empty:'अभी तक कोई दवा नहीं जोड़ी गई है।'}};
+$('language').onchange=e=>{
+ const lang=e.target.value;document.documentElement.lang=lang;
+ document.querySelectorAll('[data-'+lang+']').forEach(el=>{el.innerHTML=el.getAttribute('data-'+lang)});
+ $('question').placeholder=$('question').getAttribute('data-placeholder-'+lang);
+ $('medicineName').placeholder=$('medicineName').getAttribute('data-placeholder-'+lang);
+ if(!getMeds().length)$('medicineList').textContent=translations[lang].empty;
+};
+renderMeds();
+</script>
+</body>
+</html>
